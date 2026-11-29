@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="300dp"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
+    android:background="@drawable/dialog_result_bg_p2"
     android:gravity="center_horizontal"
-    android:padding="20dp"
-    android:background="@drawable/dialog_result_bg_p2">
+    android:orientation="vertical"
+    android:padding="20dp">
 
     <TextView
         android:id="@+id/tvResultTitle"
@@ -34,40 +33,40 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:orientation="horizontal"
+        android:background="@drawable/dialog_reels_bg_p2"
         android:gravity="center"
-        android:padding="8dp"
-        android:background="@drawable/dialog_reels_bg_p2">
+        android:orientation="horizontal"
+        android:padding="8dp">
 
         <ImageView
             android:id="@+id/ivResult1"
             android:layout_width="58dp"
             android:layout_height="58dp"
             android:layout_margin="3dp"
-            android:padding="4dp"
-            android:scaleType="centerInside"
+            android:background="@drawable/reel_window_v3"
             android:contentDescription="@null"
-            android:background="@drawable/reel_window_v3" />
+            android:padding="4dp"
+            android:scaleType="centerInside" />
 
         <ImageView
             android:id="@+id/ivResult2"
             android:layout_width="58dp"
             android:layout_height="58dp"
             android:layout_margin="3dp"
-            android:padding="4dp"
-            android:scaleType="centerInside"
+            android:background="@drawable/reel_window_v3"
             android:contentDescription="@null"
-            android:background="@drawable/reel_window_v3" />
+            android:padding="4dp"
+            android:scaleType="centerInside" />
 
         <ImageView
             android:id="@+id/ivResult3"
             android:layout_width="58dp"
             android:layout_height="58dp"
             android:layout_margin="3dp"
-            android:padding="4dp"
-            android:scaleType="centerInside"
+            android:background="@drawable/reel_window_v3"
             android:contentDescription="@null"
-            android:background="@drawable/reel_window_v3" />
+            android:padding="4dp"
+            android:scaleType="centerInside" />
     </LinearLayout>
 
     <TextView
@@ -88,10 +87,10 @@
         android:layout_marginTop="18dp"
         android:background="@drawable/dialog_primary_button_p2"
         android:backgroundTint="@null"
-        app:backgroundTint="@null"
         android:text="VOLVER A APOSTAR"
         android:textColor="#11130F"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        app:backgroundTint="@null" />
 
     <Button
         android:id="@+id/btnResultSecondary"
@@ -100,10 +99,16 @@
         android:layout_marginTop="8dp"
         android:background="@drawable/dialog_secondary_button_p2"
         android:backgroundTint="@null"
-        app:backgroundTint="@null"
         android:text="SALIR"
         android:textColor="#EEE7CE"
         android:textStyle="bold"
-        android:visibility="gone" />
+        android:visibility="gone"
+        app:backgroundTint="@null" />
+
+    <Button
+        android:id="@+id/button_screenshot"
+        android:layout_width="233dp"
+        android:layout_height="wrap_content"
+        android:text="@string/screenshot" />
 
 </LinearLayout>
