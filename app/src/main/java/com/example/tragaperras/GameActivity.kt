@@ -1,12 +1,27 @@
 package com.example.tragaperras
 
 import android.Manifest
+import android.R.attr.bitmap
+import android.content.AsyncQueryHandler
+import android.content.ContentValues
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.icu.text.SimpleDateFormat
+import android.icu.util.TimeZone
+import android.net.Uri
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.os.Looper
+import android.provider.CalendarContract
+import android.provider.MediaStore
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
@@ -22,10 +37,23 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import io.reactivex.rxjava3.disposables.CompositeDisposable
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
+import java.io.OutputStream
+import java.time.LocalDateTime
+import java.util.Date
+import kotlin.concurrent.thread
+
 import java.util.Locale
 
 class GameActivity : AppCompatActivity() {
@@ -66,7 +94,8 @@ class GameActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), 1)
+        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE), 1)
         enableEdgeToEdge()
         setContentView(R.layout.activity_game)
 
@@ -352,6 +381,9 @@ class GameActivity : AppCompatActivity() {
         val ivResult3 = view.findViewById<ImageView>(R.id.ivResult3)
         val btnPrimary = view.findViewById<Button>(R.id.btnResultPrimary)
         val btnSecondary = view.findViewById<Button>(R.id.btnResultSecondary)
+        val btnScreenshot = view.findViewById<Button>(R.id.button_screenshot)
+
+
 
         btnSecondary.visibility = View.GONE
         ivResult1.setImageResource(drawableFor(result.reel1))
@@ -360,10 +392,13 @@ class GameActivity : AppCompatActivity() {
         tvDialogBalance.text = resources.getString(R.string.history_balance_p2, balance)
 
 
+
+
         when (result.outcome) {
             Outcome.JACKPOT -> {
                 tvTitle.text = resources.getString(R.string.history_jackpot_p2)
                 tvMessage.text = resources.getString(R.string.win_count, result.prize)
+                thread { addWinToCalendar(tvTitle.text.toString()) }
             }
             Outcome.WIN -> {
                 val threeOfAKind = listOf(
@@ -373,6 +408,7 @@ class GameActivity : AppCompatActivity() {
                 ).distinct().size == 1
                 tvTitle.text = if (threeOfAKind) resources.getString(R.string.prize_three) else resources.getString(R.string.prize_two)
                 tvMessage.text = resources.getString(R.string.win_count, result.prize)
+                thread { addWinToCalendar(tvTitle.text.toString()) }
             }
             Outcome.LOSS -> {
                 tvTitle.text = resources.getString(R.string.no_prize)
@@ -396,8 +432,75 @@ class GameActivity : AppCompatActivity() {
             updateBalanceNeutral()
             btnMachine.isEnabled = true
         }
-
+        btnScreenshot.setOnClickListener {
+            SoundManager.playEffect(this, R.raw.clic)
+            val targetView = dialog.window?.decorView?.rootView ?: window.decorView.rootView
+            val bitmap = getScreenShotFromView(targetView)
+            lifecycleScope.launch(Dispatchers.IO) {
+                if (bitmap != null) {
+                    saveMediaToStorage(bitmap)
+                }
+            }
+        }
         dialog.show()
+    }
+    private fun getScreenShotFromView(v: View): Bitmap? {
+        // create a bitmap object
+        var screenshot: Bitmap? = null
+        try {
+
+            screenshot = Bitmap.createBitmap(v.measuredWidth, v.measuredHeight, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(screenshot)
+            v.draw(canvas)
+        } catch (e: Exception) {
+
+        }
+        return screenshot
+    }
+
+
+    private suspend fun saveMediaToStorage(bitmap: Bitmap) {
+
+        val filename = "${System.currentTimeMillis()}.jpg"
+
+
+        var fos: OutputStream? = null
+
+               if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                this.contentResolver?.also { resolver ->
+                val contentValues = ContentValues().apply {
+
+                    put(MediaStore.MediaColumns.DISPLAY_NAME, filename)
+                    put(MediaStore.MediaColumns.MIME_TYPE, "image/jpg")
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES)
+                }
+
+                val imageUri: Uri? = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues)
+
+                fos = imageUri?.let { resolver.openOutputStream(it) }
+            }
+        } else {
+            val imagesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
+            val image = File(imagesDir, filename)
+            fos = FileOutputStream(image)
+        }
+
+        fos?.use {
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, it)
+            withContext(Dispatchers.Main) {
+                Toast.makeText(this@GameActivity, R.string.saved_gallery, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+    private fun addWinToCalendar(win: String){
+        val mIntent = Intent(Intent.ACTION_EDIT)
+        mIntent.type = "vnd.android.cursor.item/event"
+        mIntent.putExtra("beginTime", System.currentTimeMillis())
+        mIntent.putExtra("time", true)
+        mIntent.putExtra("rule", "FREQ=YEARLY")
+        mIntent.putExtra("endTime", System.currentTimeMillis())
+        mIntent.putExtra("title", win)
+        startActivity(mIntent)
     }
 
     private fun showGameOverDialog(lastResult: GameResult? = null) {
@@ -566,4 +669,5 @@ class GameActivity : AppCompatActivity() {
         }
         return true
     }
+
 }
