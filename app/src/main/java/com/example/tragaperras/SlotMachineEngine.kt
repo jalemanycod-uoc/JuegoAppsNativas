@@ -1,5 +1,6 @@
 package com.example.tragaperras
-
+//Para hacer pruebas de videos, true te da tiempre la victoria, cambiar a false al finalizar
+private const val DEMO_WIN = true
 // La máquina tragaperras: hace la tirada y calcula el resultado
 class SlotMachineEngine {
 
@@ -9,7 +10,11 @@ class SlotMachineEngine {
     // Hace una tirada con la apuesta y el saldo actuales
     fun spin(bet: Int, balance: Int): GameResult {
         // Elegimos un símbolo al azar para cada rodillo
-        val result = listOf(symbols.random(), symbols.random(), symbols.random())
+        val result = if (DEMO_WIN) {
+            listOf(Symbol.GAS_MASK, Symbol.GAS_MASK, Symbol.GAS_MASK)
+        } else {
+            listOf(symbols.random(), symbols.random(), symbols.random())
+        }
 
         val prize = calculatePrize(result, bet)
         val outcome = determineOutcome(result)

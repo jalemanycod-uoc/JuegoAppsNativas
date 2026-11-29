@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="300dp"
     android:layout_height="wrap_content"
     android:background="@drawable/dialog_result_bg_p2"
@@ -13,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="TRES IGUALES"
+        android:text="@string/prize_three"
         android:textColor="#E3C542"
         android:textSize="24sp"
         android:textStyle="bold" />
@@ -24,7 +25,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:gravity="center"
-        android:text="+50 fichas"
+        tools:text="+50 fichas"
         android:textColor="#EEE7CE"
         android:textSize="17sp" />
 
@@ -75,7 +76,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:gravity="center"
-        android:text="Saldo: 300"
+        tools:text="Saldo: 300"
         android:textColor="#B8DB6F"
         android:textSize="15sp"
         android:textStyle="bold" />
@@ -88,6 +89,8 @@
         android:background="@drawable/dialog_primary_button_p2"
         android:backgroundTint="@null"
         android:text="VOLVER A APOSTAR"
+        app:backgroundTint="@null"
+        android:text="@string/try_again"
         android:textColor="#11130F"
         android:textStyle="bold"
         app:backgroundTint="@null" />
@@ -100,6 +103,8 @@
         android:background="@drawable/dialog_secondary_button_p2"
         android:backgroundTint="@null"
         android:text="SALIR"
+        app:backgroundTint="@null"
+        android:text="@string/exit"
         android:textColor="#EEE7CE"
         android:textStyle="bold"
         android:visibility="gone"

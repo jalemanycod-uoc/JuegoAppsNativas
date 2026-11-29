@@ -12,7 +12,7 @@ class DatabaseHelper(context: Context) :
 
     companion object {
         const val DATABASE_NAME = "tragaperras.db"
-        const val DATABASE_VERSION = 2   // NUEVO: subimos la versión porque cambian las tablas
+        const val DATABASE_VERSION = 3   // Versión 3: se añade la ubicación de cada tirada
     }
 
     // Crea la tablas y se ejecuta solo la primera vez
@@ -40,7 +40,9 @@ class DatabaseHelper(context: Context) :
                 reel3 TEXT NOT NULL,
                 outcome TEXT NOT NULL,
                 prize INTEGER NOT NULL,
-                balance_after INTEGER NOT NULL
+                balance_after INTEGER NOT NULL,
+                latitude REAL,
+                longitude REAL
             )
             """
         )
@@ -51,11 +53,18 @@ class DatabaseHelper(context: Context) :
         )
     }
 
-    // Se ejecuta si cambiamos DATABASE_VERSION: borra las tablas y las vuelve a crear
+    // Se ejecuta cuando el móvil tiene una versión antigua de la base de datos
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS game_results")
-        db.execSQL("DROP TABLE IF EXISTS player_state")
-        onCreate(db)
+        if (oldVersion < 2) {
+            // La versión 1 tenía unas tablas muy diferentes: las borramos y las creamos de nuevo
+            db.execSQL("DROP TABLE IF EXISTS game_results")
+            db.execSQL("DROP TABLE IF EXISTS player_state")
+            onCreate(db)
+        } else if (oldVersion < 3) {
+            // De la versión 2 a la 3: añadimos las columnas de la ubicación sin borrar el historial
+            db.execSQL("ALTER TABLE game_results ADD COLUMN latitude REAL")
+            db.execSQL("ALTER TABLE game_results ADD COLUMN longitude REAL")
+        }
     }
 
     // Guarda una tirada con el número de la partida actual
@@ -71,6 +80,16 @@ class DatabaseHelper(context: Context) :
         values.put("outcome", result.outcome.name)
         values.put("prize", result.prize)
         values.put("balance_after", result.balanceAfter)
+        if (result.latitude != null) {
+            values.put("latitude", result.latitude)
+        } else {
+            values.putNull("latitude")
+        }
+        if (result.longitude != null) {
+            values.put("longitude", result.longitude)
+        } else {
+            values.putNull("longitude")
+        }
         return writableDatabase.insert("game_results", null, values)
     }
 
@@ -164,6 +183,11 @@ class DatabaseHelper(context: Context) :
 
         // El cursor va recorriendo las filas una a una
         while (cursor.moveToNext()) {
+            val latIdx = cursor.getColumnIndex("latitude")
+            val lngIdx = cursor.getColumnIndex("longitude")
+            val lat = if (latIdx != -1 && !cursor.isNull(latIdx)) cursor.getDouble(latIdx) else null
+            val lng = if (lngIdx != -1 && !cursor.isNull(lngIdx)) cursor.getDouble(lngIdx) else null
+
             val game = GameResult(
                 id = cursor.getLong(cursor.getColumnIndexOrThrow("id")),
                 playerName = cursor.getString(cursor.getColumnIndexOrThrow("player_name")) ?: "",
@@ -174,7 +198,9 @@ class DatabaseHelper(context: Context) :
                 reel3 = Symbol.valueOf(cursor.getString(cursor.getColumnIndexOrThrow("reel3"))),
                 outcome = Outcome.valueOf(cursor.getString(cursor.getColumnIndexOrThrow("outcome"))),
                 prize = cursor.getInt(cursor.getColumnIndexOrThrow("prize")),
-                balanceAfter = cursor.getInt(cursor.getColumnIndexOrThrow("balance_after"))
+                balanceAfter = cursor.getInt(cursor.getColumnIndexOrThrow("balance_after")),
+                latitude = lat,
+                longitude = lng
             )
             games.add(game)
         }

@@ -4,6 +4,7 @@
     <string name="menu_play">Play</string>
     <string name="menu_history">History</string>
     <string name="menu_options">Settings</string>
+    <string name="menu_help">Help</string>
     <string name="menu_exit">Exit</string>
     <string name="settings_title_p2">SETTINGS</string>
     <string name="settings_subtitle_p2">WASTELAND CONFIGURATION</string>
@@ -16,4 +17,4 @@
     <string name="settings_back_p2">GO BACK</string>
     <string name="settings_choose_music_p2">Choose soundtrack</string>
     <string name="settings_official_music_p2">Official soundtrack</string>
-    </resources>
+</resources>

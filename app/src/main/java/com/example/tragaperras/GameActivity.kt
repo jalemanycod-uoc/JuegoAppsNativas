@@ -12,6 +12,10 @@ import android.graphics.drawable.ColorDrawable
 import android.icu.text.SimpleDateFormat
 import android.icu.util.TimeZone
 import android.net.Uri
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
@@ -30,10 +34,12 @@ import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -48,6 +54,7 @@ import java.time.LocalDateTime
 import java.util.Date
 import kotlin.concurrent.thread
 
+import java.util.Locale
 
 class GameActivity : AppCompatActivity() {
 
@@ -60,6 +67,13 @@ class GameActivity : AppCompatActivity() {
 
     private lateinit var repository: GameRepository
     private val disposables = CompositeDisposable()
+
+    // Helpers para ubicación y notificaciones
+    private lateinit var locationHelper: LocationHelper
+    private lateinit var notificationHelper: NotificationHelper
+
+    // Tiempo de inicio de la tirada
+    private var spinStartTime: Long = 0L
 
     private lateinit var tvBalance: TextView
     private lateinit var reelArea: View
@@ -75,6 +89,8 @@ class GameActivity : AppCompatActivity() {
     private val balanceNegativeColor = Color.parseColor("#E55252")
     private val balancePositiveColor = Color.parseColor("#76D65B")
 
+    private val requestPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { _ -> }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -103,6 +119,11 @@ class GameActivity : AppCompatActivity() {
             playerName = nameFromWelcome
         }
         supportActionBar?.title = resources.getString(R.string.game_name, playerName)
+
+        locationHelper = LocationHelper(this)
+        notificationHelper = NotificationHelper(this)
+
+        requestRequiredPermissions()
 
         tvBalance = findViewById(R.id.tvBalance)
         reelArea = findViewById(R.id.reelArea)
@@ -149,6 +170,56 @@ class GameActivity : AppCompatActivity() {
                 onMachineButtonPressed()
             }
         }
+
+        checkNotificationIntent(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        checkNotificationIntent(intent)
+    }
+
+    private fun checkNotificationIntent(intent: Intent?) {
+        if (intent?.hasExtra(NotificationHelper.EXTRA_RESOLUTION_TIME) == true) {
+            val durationSeconds = intent.getDoubleExtra(NotificationHelper.EXTRA_RESOLUTION_TIME, 0.0)
+            intent.removeExtra(NotificationHelper.EXTRA_RESOLUTION_TIME)
+            val formattedTime = String.format(Locale.getDefault(), "%.2f", durationSeconds)
+            AlertDialog.Builder(this)
+                .setTitle(R.string.resolution_time_title)
+                .setMessage(getString(R.string.resolution_time_message, formattedTime))
+                .setPositiveButton(R.string.dialog_ok, null)
+                .show()
+        }
+    }
+
+    private fun requestRequiredPermissions() {
+        val permissions = mutableListOf<String>()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                permissions.add(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED &&
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            permissions.add(Manifest.permission.ACCESS_FINE_LOCATION)
+            permissions.add(Manifest.permission.ACCESS_COARSE_LOCATION)
+        }
+
+        if (permissions.isNotEmpty()) {
+            requestPermissionLauncher.launch(permissions.toTypedArray())
+        }
     }
 
     override fun onResume() {
@@ -186,6 +257,17 @@ class GameActivity : AppCompatActivity() {
         // Empieza el sonido de los rodillos girando
         SoundManager.playSpin(this)
 
+        spinStartTime = System.currentTimeMillis()
+
+        var currentLat: Double? = null
+        var currentLng: Double? = null
+
+        // Capturar la ubicación en paralelo sin bloquear la animación
+        locationHelper.getCurrentLocation { lat, lng ->
+            currentLat = lat
+            currentLng = lng
+        }
+
         // Previsualización: se descuenta visualmente la apuesta, sin cambiar
         // el saldo real hasta que se obtiene el resultado de SlotMachineEngine.
         updateBalanceDisplay(balance - selectedBet, balanceNegativeColor)
@@ -198,10 +280,12 @@ class GameActivity : AppCompatActivity() {
         reelAnimator.animateReel(ivReel3, result.reel3, 2500L) {
             // El último rodillo se ha parado: se para el sonido de giro
             SoundManager.stopSpin()
+            val durationSeconds = (System.currentTimeMillis() - spinStartTime) / 1000.0
+            val finalResult = result.copy(latitude = currentLat, longitude = currentLng)
             // Dejamos 750 ms para observar los símbolos finales.
             reelArea.postDelayed({
-                renderResult(result)
-                saveResult(result)
+                renderResult(finalResult, durationSeconds)
+                saveResult(finalResult)
             }, 750L)
         }
     }
@@ -219,7 +303,7 @@ class GameActivity : AppCompatActivity() {
         )
     }
 
-    fun renderResult(result: GameResult) {
+    fun renderResult(result: GameResult, durationSeconds: Double = 0.0) {
         val previousBalance = balance
         balance = result.balanceAfter
 
@@ -233,6 +317,7 @@ class GameActivity : AppCompatActivity() {
 
         when (result.outcome) {
             Outcome.JACKPOT -> {
+                notificationHelper.sendVictoryNotification(durationSeconds)
                 SoundManager.playEffect(this, R.raw.jackpot)
                 UiAnimations.jackpotPulse(ivReel1)
                 UiAnimations.jackpotPulse(ivReel2)
@@ -241,6 +326,7 @@ class GameActivity : AppCompatActivity() {
             }
 
             Outcome.WIN -> {
+                notificationHelper.sendVictoryNotification(durationSeconds)
                 // Salen tres iguales? Al quitar los repetidos, queda un solo símbolo
                 val symbols = listOf(result.reel1, result.reel2, result.reel3)
                 val threeOfAKind = symbols.distinct().size == 1
@@ -578,6 +664,7 @@ class GameActivity : AppCompatActivity() {
                 putExtra("fromGame", true)
                 putExtra("playerName", playerName)
             })
+            R.id.menu_help -> startActivity(Intent(this, HelpActivity::class.java))
             R.id.menu_exit -> finishAffinity()
         }
         return true

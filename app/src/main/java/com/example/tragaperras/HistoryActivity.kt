@@ -193,6 +193,10 @@ class HistoryActivity : AppCompatActivity() {
             })
             true
         }
+        R.id.menu_help -> {
+            startActivity(Intent(this, HelpActivity::class.java))
+            true
+        }
         R.id.menu_exit -> {
             finishAffinity()
             true
