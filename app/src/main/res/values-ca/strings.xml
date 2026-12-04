@@ -33,4 +33,5 @@
     <string name="login_title">Inicia la sessió per jugar</string>
     <string name="login_google_button">Inicia la sessió amb Google</string>
     <string name="login_error">No s\'ha pogut iniciar la sessió</string>
+    <string name="settings_logout">Tanca la sessió</string>
 </resources>

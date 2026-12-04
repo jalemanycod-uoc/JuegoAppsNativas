@@ -15,6 +15,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import com.google.firebase.auth.FirebaseAuth
 
 
 // Pantalla de opciones. De momento solo es la interfaz:
@@ -133,6 +134,17 @@ class SettingsActivity : AppCompatActivity() {
             SoundManager.playEffect(this, R.raw.clic)
             val localeList = LocaleListCompat.forLanguageTags("en")
             AppCompatDelegate.setApplicationLocales(localeList)
+        }
+
+        // Botón Cerrar sesión: sale de la cuenta de Google y vuelve a la pantalla de logear antes de inicio
+        val btnLogout = findViewById<Button>(R.id.btnLogout)
+        btnLogout.setOnClickListener {
+            SoundManager.playEffect(this, R.raw.clic)
+            FirebaseAuth.getInstance().signOut()
+            val intent = Intent(this, LoginActivity::class.java)
+            // Borra las pantallas anteriores, así al pulsar atrás, no se vuelve al juego
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
         }
     }
         override fun onResume() {

@@ -268,6 +268,21 @@
                 </RadioGroup>
             </LinearLayout>
 
+            <!-- Botón para cerrar la sesión de Google -->
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="260dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/settings_radio_selector_p2"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:text="@string/settings_logout"
+                android:textAllCaps="false"
+                android:textColor="@color/settings_radio_text_p2"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
             <!-- Button real, no FrameLayout: SettingsActivity P1 lo busca como Button. -->
             <Button
                 android:id="@+id/btnBack"
