@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla para iniciar sesión con Google.
+     Pongo el mismo fondo, logo y botón que tiene la pantalla de inicio. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp">
+
+    <!-- Logo, pongo el mismo que tenemos en la pantalla de inicio -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="140dp">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:src="@drawable/home_logo_plate_p2"
+            android:contentDescription="@null" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="61dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/home_brand_prefix"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#FFAC4C" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/home_brand_name"
+                android:textSize="24sp"
+                android:shadowColor="#B051FF2A"
+                android:shadowRadius="4"
+                android:textStyle="bold"
+                android:textColor="#BBFF54" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Texto que pide iniciar sesión -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:text="@string/login_title"
+        android:textColor="#C7FA79"
+        android:textStyle="bold"
+        android:textSize="18sp" />
+
+    <!-- Botón para iniciar sesión con Google (he usado la misma imagen que el botón de jugar) -->
+    <FrameLayout
+        android:id="@+id/btnGoogle"
+        android:layout_width="match_parent"
+        android:layout_height="69dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/login_google_button"
+        android:foreground="?attr/selectableItemBackground">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:src="@drawable/home_play_button_p2"
+            android:contentDescription="@null" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:text="@string/login_google_button"
+            android:textColor="#F5FFE9"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+</LinearLayout>
