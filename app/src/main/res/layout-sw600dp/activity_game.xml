@@ -35,6 +35,31 @@
             android:paddingEnd="24dp"
             android:paddingBottom="32dp">
 
+            <!-- Indicador en tiempo real del bote común multijugador -->
+            <LinearLayout
+                android:id="@+id/commonPotBanner"
+                android:layout_width="430dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/common_pot_bg_p3"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="10dp">
+
+                <TextView
+                    android:id="@+id/tvCommonPot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:shadowColor="#8051FF2A"
+                    android:shadowRadius="4"
+                    android:text="@string/common_pot_initial"
+                    android:textColor="#BBFF54"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
             <!-- Máquina más grande y centrada específicamente para tablet -->
             <LinearLayout
                 android:layout_width="430dp"

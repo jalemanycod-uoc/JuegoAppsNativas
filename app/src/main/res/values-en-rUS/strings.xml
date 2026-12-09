@@ -34,4 +34,7 @@
     <string name="login_google_button">Sign in with Google</string>
     <string name="login_error">Could not sign in</string>
     <string name="settings_logout">Sign out</string>
+    <string name="common_pot_initial">COMMON POT: 0 tokens</string>
+    <string name="common_pot_label">COMMON POT: %1$d tokens</string>
+    <string name="common_pot_won_message">Common pot won: +%1$d tokens!</string>
 </resources>

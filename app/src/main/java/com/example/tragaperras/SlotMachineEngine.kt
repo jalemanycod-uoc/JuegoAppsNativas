@@ -1,5 +1,5 @@
 package com.example.tragaperras
-//Para hacer pruebas de videos, true te da tiempre la victoria, cambiar a false al finalizar
+//Para hacer pruebas de videos, true te da siempre la victoria, cambiar a false al finalizar
 private const val DEMO_WIN = false
 // La máquina tragaperras: hace la tirada y calcula el resultado
 class SlotMachineEngine {
