@@ -74,6 +74,10 @@ class MainActivity : AppCompatActivity() {
             SoundManager.playEffect(this, R.raw.clic)
             openHistory()
         }
+        findViewById<View>(R.id.btnGlobalTopTen).setOnClickListener {
+            SoundManager.playEffect(this, R.raw.clic)
+            startActivity(Intent(this, GlobalTopTenActivity::class.java))
+        }
     }
 
     override fun onResume() {

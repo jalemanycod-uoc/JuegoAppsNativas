@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="p3_topten_home">TOP 10 GLOBAL</string>
+    <string name="p3_topten_title">TOP 10 DEL YERMO</string>
+    <string name="p3_topten_subtitle">Clasificación global por victorias (Firebase REST)</string>
+    <string name="p3_topten_loading">Cargando clasificación...</string>
+    <string name="p3_topten_empty">Aún no hay victorias guardadas en Firebase.</string>
+    <string name="p3_topten_no_session">Inicia sesión con Google para consultar el Top Ten.</string>
+    <string name="p3_topten_token_error">No se ha podido validar la sesión. Inténtalo otra vez.</string>
+    <string name="p3_topten_permission_error">Firebase no permite consultar las victorias. Revisad las reglas.</string>
+    <string name="p3_topten_network_error">Error de red. Comprueba tu conexión e inténtalo otra vez.</string>
+    <string name="p3_topten_server_error">No se ha podido cargar el ranking desde Firebase.</string>
+    <string name="p3_topten_unknown_player">Jugador sin nombre</string>
+    <string name="p3_topten_wins">%1$d victorias</string>
+    <string name="p3_topten_refresh">ACTUALIZAR</string>
+    <string name="p3_topten_back">VOLVER</string>
+</resources>
