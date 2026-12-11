@@ -81,10 +81,14 @@ object SoundManager {
 
     // Envía una orden al servicio de música
     private fun sendToMusicService(context: Context, action: String, musicId: Int) {
-        val intent = Intent(context, MusicService::class.java)
-        intent.action = action
-        intent.putExtra(MusicService.EXTRA_MUSIC_ID, musicId)
-        context.startService(intent)
+        try {
+            val intent = Intent(context, MusicService::class.java)
+            intent.action = action
+            intent.putExtra(MusicService.EXTRA_MUSIC_ID, musicId)
+            context.startService(intent)
+        } catch (_: Exception) {
+            // Evita caídas si el sistema no permite iniciar el servicio en segundo plano
+        }
     }
 
     // Pone a sonar una música en bucle

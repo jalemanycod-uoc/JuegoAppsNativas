@@ -62,8 +62,27 @@ class DatabaseHelper(context: Context) :
             onCreate(db)
         } else if (oldVersion < 3) {
             // De la versión 2 a la 3: añadimos las columnas de la ubicación sin borrar el historial
-            db.execSQL("ALTER TABLE game_results ADD COLUMN latitude REAL")
-            db.execSQL("ALTER TABLE game_results ADD COLUMN longitude REAL")
+            addColumnIfNotExists(db, "game_results", "latitude", "REAL")
+            addColumnIfNotExists(db, "game_results", "longitude", "REAL")
+        }
+    }
+
+    private fun addColumnIfNotExists(db: SQLiteDatabase, table: String, column: String, type: String) {
+        val cursor = db.rawQuery("PRAGMA table_info($table)", null)
+        var exists = false
+        while (cursor.moveToNext()) {
+            val name = cursor.getString(cursor.getColumnIndexOrThrow("name"))
+            if (name.equals(column, ignoreCase = true)) {
+                exists = true
+                break
+            }
+        }
+        cursor.close()
+        if (!exists) {
+            try {
+                db.execSQL("ALTER TABLE $table ADD COLUMN $column $type")
+            } catch (_: SQLiteException) {
+            }
         }
     }
 

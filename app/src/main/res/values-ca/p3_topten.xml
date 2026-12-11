@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="p3_topten_home">TOP 10 GLOBAL</string>
+    <string name="p3_topten_title">TOP 10 DE L\'ERM</string>
+    <string name="p3_topten_subtitle">Classificació global per victòries (Firebase REST)</string>
+    <string name="p3_topten_loading">Carregant classificació...</string>
+    <string name="p3_topten_empty">Encara no hi ha victòries desades a Firebase.</string>
+    <string name="p3_topten_no_session">Inicia la sessió amb Google per consultar el Top Ten.</string>
+    <string name="p3_topten_token_error">No s\'ha pogut validar la sessió. Torna-ho a provar.</string>
+    <string name="p3_topten_permission_error">Firebase no permet consultar les victòries. Reviseu les regles.</string>
+    <string name="p3_topten_network_error">Error de xarxa. Comprova la connexió i torna-ho a provar.</string>
+    <string name="p3_topten_server_error">No s\'ha pogut carregar la classificació de Firebase.</string>
+    <string name="p3_topten_unknown_player">Jugador sense nom</string>
+    <string name="p3_topten_wins">%1$d victòries</string>
+    <string name="p3_topten_refresh">ACTUALITZAR</string>
+    <string name="p3_topten_back">TORNAR</string>
+</resources>

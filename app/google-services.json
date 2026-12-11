@@ -23,6 +23,22 @@
           }
         },
         {
+          "client_id": "1082706463421-h2629sklu7bvvo8gc26vefhr7pvg7lpf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tragaperras",
+            "certificate_hash": "3da93770524161c847fff41c9fa107df41ac08b9"
+          }
+        },
+        {
+          "client_id": "1082706463421-nt7hqkrp56mdaidi9cjdan1kj0502uan.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tragaperras",
+            "certificate_hash": "0eb145467e19e184804e2a81bcee8ed39ddf67a1"
+          }
+        },
+        {
           "client_id": "1082706463421-pmjvkegej0oucdt5h8atmjrs358bfgfr.apps.googleusercontent.com",
           "client_type": 3
         }

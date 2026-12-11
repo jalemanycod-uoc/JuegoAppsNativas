@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="p3_topten_home">GLOBAL TOP 10</string>
+    <string name="p3_topten_title">WASTELAND TOP 10</string>
+    <string name="p3_topten_subtitle">Global ranking by victories (Firebase REST)</string>
+    <string name="p3_topten_loading">Loading ranking...</string>
+    <string name="p3_topten_empty">No victories recorded in Firebase yet.</string>
+    <string name="p3_topten_no_session">Sign in with Google to view the Top Ten.</string>
+    <string name="p3_topten_token_error">Could not validate your session. Please try again.</string>
+    <string name="p3_topten_permission_error">Firebase denied access to victories. Check the rules.</string>
+    <string name="p3_topten_network_error">Network error. Check your connection and try again.</string>
+    <string name="p3_topten_server_error">Could not load the ranking from Firebase.</string>
+    <string name="p3_topten_unknown_player">Unnamed player</string>
+    <string name="p3_topten_wins">%1$d wins</string>
+    <string name="p3_topten_refresh">REFRESH</string>
+    <string name="p3_topten_back">BACK</string>
+</resources>

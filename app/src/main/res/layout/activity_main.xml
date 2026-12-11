@@ -184,6 +184,33 @@
                     android:textStyle="bold" />
             </FrameLayout>
 
+            <!-- Top Ten global REST (P3): botón nuevo sin sustituir el Top 5 local. -->
+            <FrameLayout
+                android:id="@+id/btnGlobalTopTen"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="5dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/p3_topten_home"
+                android:foreground="?attr/selectableItemBackground">
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/home_history_button_p2"
+                    android:scaleType="fitXY"
+                    android:contentDescription="@null" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:text="@string/p3_topten_home"
+                    android:textColor="#C6FA65"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
