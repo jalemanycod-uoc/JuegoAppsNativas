@@ -19,6 +19,7 @@
     <string name="error_saving_history">Error saving the spin and the balance</string>
     <string name="insufficient_funds_bet">Insufficient balance</string>
     <string name="screenshot">Save to gallery</string>
+    <string name="calendar">Save to calendar</string>
     <string name="saved_gallery">Saved screenshot to gallery</string>
     <string name="bet_label">BET</string>
     <string name="spin_button_description">Red spin button</string>

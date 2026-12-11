@@ -518,6 +518,7 @@ class GameActivity : AppCompatActivity() {
         val btnPrimary = view.findViewById<Button>(R.id.btnResultPrimary)
         val btnSecondary = view.findViewById<Button>(R.id.btnResultSecondary)
         val btnScreenshot = view.findViewById<Button>(R.id.button_screenshot)
+        val btnCalendar = view.findViewById<Button>(R.id.button_calendar)
 
 
 
@@ -544,7 +545,6 @@ class GameActivity : AppCompatActivity() {
             Outcome.JACKPOT -> {
                 tvTitle.text = resources.getString(R.string.history_jackpot_p2)
                 tvMessage.text = resources.getString(R.string.win_count, result.prize)
-                addWinToCalendar(tvTitle.text.toString())
             }
             Outcome.WIN -> {
                 val threeOfAKind = listOf(
@@ -554,7 +554,6 @@ class GameActivity : AppCompatActivity() {
                 ).distinct().size == 1
                 tvTitle.text = if (threeOfAKind) resources.getString(R.string.prize_three) else resources.getString(R.string.prize_two)
                 tvMessage.text = resources.getString(R.string.win_count, result.prize)
-                addWinToCalendar(tvTitle.text.toString())
             }
             Outcome.LOSS -> {
                 tvTitle.text = resources.getString(R.string.no_prize)
@@ -587,6 +586,9 @@ class GameActivity : AppCompatActivity() {
                     saveMediaToStorage(bitmap)
                 }
             }
+        }
+        btnCalendar.setOnClickListener{
+            thread { addWinToCalendar(tvTitle.text.toString()) }
         }
         dialog.show()
     }

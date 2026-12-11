@@ -124,4 +124,10 @@
         android:layout_height="wrap_content"
         android:text="@string/screenshot" />
 
+    <Button
+        android:id="@+id/button_calendar"
+        android:layout_width="233dp"
+        android:layout_height="wrap_content"
+        android:text="@string/calendar" />
+
 </LinearLayout>

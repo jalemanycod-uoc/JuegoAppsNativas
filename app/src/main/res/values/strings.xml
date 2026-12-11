@@ -19,6 +19,7 @@
     <string name="error_saving_history">Error al guardar la tirada y el saldo</string>
     <string name="insufficient_funds_bet">Saldo insuficiente</string>
     <string name="screenshot">Guardar en galería</string>
+    <string name="calendar">Guardar en calendario</string>
     <string name="saved_gallery">Imagen guardada a la galería.</string>
     <string name="bet_label">APUESTA</string>
     <string name="spin_button_description">Botón rojo de giro</string>
