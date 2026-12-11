@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1082706463421",
+    "firebase_url": "https://tragaperras-escurabutxaques-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "tragaperras-escurabutxaques",
+    "storage_bucket": "tragaperras-escurabutxaques.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1082706463421:android:6bae75b0745b7a761645d4",
+        "android_client_info": {
+          "package_name": "com.example.tragaperras"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1082706463421-1unc0qffalh2j0heq3duj57ljda1pk0v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tragaperras",
+            "certificate_hash": "6245fe4c06dc90df5ad25e8bf2b6d6495ce5dd66"
+          }
+        },
+        {
+          "client_id": "1082706463421-pmjvkegej0oucdt5h8atmjrs358bfgfr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkdPWl_jiEukFTl15TpMOYndMq2hfalog"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1082706463421-pmjvkegej0oucdt5h8atmjrs358bfgfr.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

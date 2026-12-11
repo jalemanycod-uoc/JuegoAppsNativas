@@ -30,4 +30,8 @@
     <string name="notification_victory_message">¡Has ganado! Tiempo de resolución: %1$s s</string>
     <string name="settings_music_changed">Música cambiada</string>
     <string name="settings_music_official">Música oficial</string>
+    <string name="login_title">Inicia sesión para jugar</string>
+    <string name="login_google_button">Iniciar sesión con Google</string>
+    <string name="login_error">No se ha podido iniciar sesión</string>
+    <string name="settings_logout">Cerrar sesión</string>
 </resources>

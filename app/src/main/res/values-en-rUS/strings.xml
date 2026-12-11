@@ -30,4 +30,8 @@
     <string name="notification_victory_message">You won! Resolution time: %1$s s</string>
     <string name="settings_music_changed">Soundtrack updated</string>
     <string name="settings_music_official">Official soundtrack</string>
+    <string name="login_title">Sign in to play</string>
+    <string name="login_google_button">Sign in with Google</string>
+    <string name="login_error">Could not sign in</string>
+    <string name="settings_logout">Sign out</string>
 </resources>
