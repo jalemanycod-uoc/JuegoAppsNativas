@@ -34,4 +34,7 @@
     <string name="login_google_button">Inicia la sessió amb Google</string>
     <string name="login_error">No s\'ha pogut iniciar la sessió</string>
     <string name="settings_logout">Tanca la sessió</string>
+    <string name="common_pot_initial">POT COMÚ: 0 fitxes</string>
+    <string name="common_pot_label">POT COMÚ: %1$d fitxes</string>
+    <string name="common_pot_won_message">Pot comú guanyat: +%1$d fitxes!</string>
 </resources>

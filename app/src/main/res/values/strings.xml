@@ -34,4 +34,7 @@
     <string name="login_google_button">Iniciar sesión con Google</string>
     <string name="login_error">No se ha podido iniciar sesión</string>
     <string name="settings_logout">Cerrar sesión</string>
+    <string name="common_pot_initial">BOTE COMÚN: 0 fichas</string>
+    <string name="common_pot_label">BOTE COMÚN: %1$d fichas</string>
+    <string name="common_pot_won_message">¡Bote común ganado: +%1$d fichas!</string>
 </resources>
